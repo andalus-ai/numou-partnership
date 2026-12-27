@@ -65,6 +65,53 @@ class PartnershipTest {
         assertEquals(7, withdrawn.revision());
     }
 
+    @Test void participantWithdrawalPreservesHistoryAndSuspendsOnlyWhenFewerThanTwoRemain() {
+        var first = party("00000000-0000-0000-0000-000000000001");
+        var second = party("00000000-0000-0000-0000-000000000002");
+        var third = party("00000000-0000-0000-0000-000000000003");
+        var fourth = party("00000000-0000-0000-0000-000000000004");
+        var active = Partnership.draft(TENANT, PartnershipId.generate(), "Consortium", "Scope", T0)
+                .addParticipant(first, DEVELOPER, T0.plusSeconds(1))
+                .addParticipant(second, PartnershipRole.of("consultant"), T0.plusSeconds(2))
+                .addParticipant(third, PartnershipRole.of("investor"), T0.plusSeconds(3))
+                .activate(T0.plusSeconds(4));
+
+        var afterOneExit = active.withdrawParticipant(first, DEVELOPER, T0.plusSeconds(5));
+        assertEquals(PartnershipStatus.ACTIVE, afterOneExit.status());
+        var departed = afterOneExit.participants().stream()
+                .filter(p -> p.party().partyId().equals(first.partyId())).findFirst().orElseThrow();
+        assertEquals(ParticipationStatus.WITHDRAWN, departed.status());
+        assertEquals(T0.plusSeconds(5), departed.withdrawnAt());
+        assertEquals(2, afterOneExit.participants().stream()
+                .filter(p -> p.status() == ParticipationStatus.ACTIVE).count());
+
+        var afterSecondExit = afterOneExit.withdrawParticipant(second, PartnershipRole.of("consultant"), T0.plusSeconds(6));
+        assertEquals(PartnershipStatus.SUSPENDED, afterSecondExit.status());
+        assertThrows(IllegalStateException.class, () -> afterSecondExit.resume(T0.plusSeconds(7)));
+
+        var replenished = afterSecondExit.addParticipant(fourth, PartnershipRole.of("operator"), T0.plusSeconds(7));
+        var resumed = replenished.resume(T0.plusSeconds(8));
+        assertEquals(PartnershipStatus.ACTIVE, resumed.status());
+        assertEquals(4, resumed.participants().size());
+        assertEquals(PartnershipStatus.ACTIVE, active.status());
+    }
+
+    @Test void individualWithdrawalDoesNotMeanWholePartnershipWithdrawal() {
+        var first = party("00000000-0000-0000-0000-000000000001");
+        var second = party("00000000-0000-0000-0000-000000000002");
+        var third = party("00000000-0000-0000-0000-000000000003");
+        var active = Partnership.draft(TENANT, PartnershipId.generate(), "Consortium", "Scope", T0)
+                .addParticipant(first, DEVELOPER, T0.plusSeconds(1))
+                .addParticipant(second, PartnershipRole.of("consultant"), T0.plusSeconds(2))
+                .addParticipant(third, PartnershipRole.of("investor"), T0.plusSeconds(3))
+                .activate(T0.plusSeconds(4));
+        var updated = active.withdrawParticipant(first, DEVELOPER, T0.plusSeconds(5));
+        assertEquals(PartnershipStatus.ACTIVE, updated.status());
+        assertNotEquals(PartnershipStatus.WITHDRAWN, updated.status());
+        assertThrows(IllegalStateException.class, () -> updated.withdrawParticipant(
+                first, DEVELOPER, T0.plusSeconds(6)));
+    }
+
     @Test void rejectsTimeRegressionAndMutationOutsideDraft() {
         var p = Partnership.draft(TENANT, PartnershipId.generate(), "Purpose", "Scope", T0);
         assertThrows(IllegalArgumentException.class,
