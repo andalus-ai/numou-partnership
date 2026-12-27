@@ -62,7 +62,7 @@ class PartnershipTest {
         assertEquals(PartnershipStatus.SUSPENDED, suspended.status());
         assertEquals(PartnershipStatus.ACTIVE, resumed.status());
         assertEquals(PartnershipStatus.WITHDRAWN, withdrawn.status());
-        assertEquals(6, withdrawn.revision());
+        assertEquals(7, withdrawn.revision());
     }
 
     @Test void rejectsTimeRegressionAndMutationOutsideDraft() {
