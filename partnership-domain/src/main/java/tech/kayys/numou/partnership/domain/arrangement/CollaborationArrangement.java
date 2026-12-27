@@ -86,6 +86,8 @@ public record CollaborationArrangement(
         requirePartnership(partnership);
         requireTime(at);
         if (status != ArrangementStatus.ACTIVE) throw new IllegalStateException("only active arrangements can be amended");
+        if (activeTermsVersion != termsRevisions.size())
+            throw new IllegalStateException("the pending terms revision must be approved before another amendment");
         if (partnership.status() != PartnershipStatus.ACTIVE)
             throw new IllegalStateException("partnership must be active to amend terms");
         validateCommitments(partnership, commitments);
