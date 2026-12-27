@@ -1,6 +1,6 @@
 # Numou Partnership Roadmap
 
-Status: M0 ownership audit, M1 collaboration vocabulary, and the first M2 qualification domain increment have executable baselines. Production capability remains incomplete.
+Status: M0 ownership audit, M1 collaboration vocabulary, M2 qualification, and the initial M3 collaboration-arrangement domain increment have executable baselines. Production capability remains incomplete.
 
 ## M0 — Ownership audit
 
@@ -25,9 +25,11 @@ PartnershipQualification supports extensible qualification codes, canonical Part
 - Acceptance: domain tests, application authorization tests, tenant isolation, optimistic concurrency, idempotency.
 
 ## M3 — Collaboration arrangements
-- Integrate canonical Contract capability if available; otherwise implement only a narrowly scoped collaboration arrangement model.
-- Preserve immutable terms revisions and Document evidence references.
-- Acceptance: contract compatibility, authorization, and audit evidence.
+- Implemented baseline: tenant-scoped CollaborationArrangement linked to PartnershipId; immutable, ordered terms revisions; descriptive contributions and responsibilities; explicit unanimous, majority, or fixed-quorum approval; active participant-only approval; and active-terms preservation while amendments are pending. See ADR-003.
+- Prevent overlapping pending amendments and preserve prior terms history. This is a collaboration terms record, not a legally executed contract.
+- Re-audit for a canonical Contract capability before adding signed/executed contract integration. Keep Document evidence as opaque references and Finance as the owner of monetary obligations and postings.
+- Remaining: application authorization, tenant-aware persistence, optimistic concurrency, idempotency, audit/outbox, APIs/events, and contract/document adapter compatibility.
+- Acceptance: domain tests are necessary but not sufficient; add application authorization, tenant isolation, contract compatibility, and audit evidence.
 
 ## M4 — Council/review integration
 - Define neutral council/review contracts with explicit mandates, authority, quorum, conflict-of-interest, and decision provenance.
