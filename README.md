@@ -21,3 +21,10 @@ Partnership models durable collaboration relationships, partner roles, qualifica
 Use explicit tenant-scoped aggregates, trusted actor/tenant context, typed IDs, state transitions, revisioned terms, idempotency, optimistic concurrency, and durable event delivery. Keep domain code framework-neutral and integrate through public versioned contracts.
 
 Read [AGENTS.md](AGENTS.md), [ownership and boundaries](docs/architecture/OWNERSHIP-AND-BOUNDARIES.md), and the [roadmap](docs/architecture/ROADMAP.md) before implementation.
+
+
+## Initial implementation
+
+The first executable increment is the framework-neutral `partnership-domain` module. It provides a tenant-scoped, multi-party `Partnership` aggregate, contextual `PartnershipParticipant` and `PartnershipRole`, typed `PartnershipId`, and an explicit lifecycle. It reuses Ecosystem's canonical `PartyRef`; it does not create another party identity model. See [ADR-001](docs/architecture/ADR-001-MULTI-PARTY-PARTNERSHIP-AGGREGATE.md).
+
+The initial domain supports draft, activation, suspension, resume, withdrawal and termination. Qualification, council governance, contract integration, persistence, API and production adapters remain planned rather than implied complete.
