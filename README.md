@@ -28,4 +28,4 @@ The executable partnership-domain module currently provides a tenant-scoped, mul
 
 Qualification assessment is not a universal credential registry or authenticity guarantee. Verification records a domain assessment; consumers must apply their own policy and check the validity window. See ADR-001, ADR-002, and ADR-003.
 
-The initial arrangement model records generic contributions/responsibilities and approval rules; it is not a legal contract or finance ledger. Persistence, APIs, authorization adapters, tenant-aware repositories, council governance, and production event delivery remain future increments.
+The initial arrangement model records generic contributions/responsibilities and approval rules; it is not a legal contract or finance ledger. The framework-neutral application module now defines proposal, approval and amendment use cases; trusted actor context; authorization, tenant-scoped repository, optimistic concurrency, idempotency, unit-of-work and outbox ports. Concrete persistence, authorization and outbox adapters, transport APIs, council governance and production event delivery remain future increments. See ADR-004.
