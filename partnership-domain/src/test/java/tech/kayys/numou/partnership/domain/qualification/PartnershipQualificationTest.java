@@ -21,20 +21,23 @@ class PartnershipQualificationTest {
         var assessor = party("20000000-0000-0000-0000-000000000002");
         var claim = PartnershipQualification.declare(
                 QualificationId.generate(), subject, "  safety.certified ", "Safety certification",
-                null, NOW, NOW.plusSeconds(3600),
-                List.of(new QualificationEvidenceReference("document:version:123")), NOW);
+                null, NOW, NOW.plusSeconds(3600), List.of(), NOW);
 
         assertEquals("SAFETY.CERTIFIED", claim.code());
         assertEquals(QualificationStatus.DECLARED, claim.status());
         assertThrows(IllegalStateException.class, () -> claim.submitForReview(NOW.plusSeconds(1)));
 
-        var underReview = claim.submitForReview(NOW.plusSeconds(1));
+        var evidenced = claim.attachEvidence(
+                new QualificationEvidenceReference("document:version:123"), NOW.plusSeconds(1));
+        assertThrows(IllegalArgumentException.class, () -> evidenced.attachEvidence(
+                new QualificationEvidenceReference("document:version:123"), NOW.plusSeconds(2)));
+        var underReview = evidenced.submitForReview(NOW.plusSeconds(2));
         assertThrows(IllegalArgumentException.class,
-                () -> underReview.verify(subject, "self approval", NOW.plusSeconds(2)));
+                () -> underReview.verify(subject, "self approval", NOW.plusSeconds(3)));
 
-        var verified = underReview.verify(assessor, "Evidence checked", NOW.plusSeconds(2));
+        var verified = underReview.verify(assessor, "Evidence checked", NOW.plusSeconds(3));
         assertEquals(QualificationStatus.VERIFIED, verified.status());
-        assertEquals(3, verified.revision());
+        assertEquals(4, verified.revision());
         assertTrue(verified.isValidAt(NOW.plusSeconds(3)));
         assertFalse(verified.isValidAt(NOW.plusSeconds(3600)));
     }
