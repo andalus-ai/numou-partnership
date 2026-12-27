@@ -1,29 +1,31 @@
 # Numou Partnership Roadmap
 
-Status: M0 ownership audit and M1 domain vocabulary have an initial implementation baseline; production capability remains incomplete.
+Status: M0 ownership audit, M1 collaboration vocabulary, and the first M2 qualification domain increment have executable baselines. Production capability remains incomplete.
 
 ## M0 — Ownership audit
 
-**Checkpoint:** initial ownership baseline reviewed against the canonical Ecosystem Party reference and Project's project-specific commercial contract model. A general-purpose Contract repository was not found in the inspected public repository set; do not infer that a canonical contract capability exists. Re-audit before adding agreement lifecycle.
+Initial ownership baseline reviewed against canonical Ecosystem Party references and the Project-specific commercial contract model. A general-purpose Contract repository was not found in the inspected public repository set; do not infer that a canonical contract capability exists. Re-audit before adding agreement lifecycle.
 - Inspect Party/Ecosystem, CRM, Marketplace, Procurement, Contract, Document, Finance, Workflow, History, and Security.
 - Decide what is genuinely Partnership-owned and identify published public contracts.
 - Acceptance: reviewed ownership matrix and dependency plan.
 
-## M1 — Domain vocabulary
+## M1 — Collaboration domain
 
-**Checkpoint:** `partnership-domain` now contains `Partnership`, `PartnershipParticipant`, `PartnershipRole`, `PartnershipStatus` and `PartnershipId`. The aggregate is tenant-scoped, multi-party, revisioned and uses Ecosystem `PartyRef`. See [ADR-001](ADR-001-MULTI-PARTY-PARTNERSHIP-AGGREGATE.md).
-- Define multi-party partnership, participation, roles, purpose, scope, term, status, and revision model.
-- Define contextual capability declarations and qualification evidence.
-- Acceptance: approved domain glossary and invariant catalogue.
+The partnership-domain module contains a tenant-scoped, multi-party Partnership aggregate, contextual participants and roles, typed IDs, revisions, and lifecycle transitions. It reuses Ecosystem PartyRef. See ADR-001.
+- Refine participation membership history and distinguish participant withdrawal from whole-partnership lifecycle.
+- Acceptance: lifecycle invariants and domain tests.
 
-## M2 — Lifecycle and qualification
-- Implement onboarding, qualification, activation, suspension, withdrawal, expiry, renewal, and termination transitions as justified.
-- Separate self-declaration from independent assessment.
-- Acceptance: domain/application tests, tenant isolation, optimistic concurrency, idempotency.
+## M2 — Qualification and capability assessment
+
+PartnershipQualification supports extensible qualification codes, canonical Party subject/issuer/assessor references, opaque Document evidence references, validity windows, self-declaration, evidence-gated review, independent verification/rejection, revocation, provenance, and immutable revisions. See ADR-002.
+- Add qualification taxonomy governance and policy-specific assessment criteria without hard-coded industry catalogues.
+- Add application authorization, tenant-scoped persistence, idempotent commands, optimistic concurrency, and audit/outbox integration.
+- Define expiry processing as a derived temporal condition; do not require a scheduled job for isValidAt correctness.
+- Acceptance: domain tests, application authorization tests, tenant isolation, optimistic concurrency, idempotency.
 
 ## M3 — Collaboration arrangements
 - Integrate canonical Contract capability if available; otherwise implement only a narrowly scoped collaboration arrangement model.
-- Preserve immutable terms revisions and document evidence references.
+- Preserve immutable terms revisions and Document evidence references.
 - Acceptance: contract compatibility, authorization, and audit evidence.
 
 ## M4 — Council/review integration
