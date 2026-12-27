@@ -67,6 +67,18 @@ public record PartnershipQualification(
                 validUntil, evidence, QualificationStatus.DECLARED, null, null, null, 1, at, at);
     }
 
+    public PartnershipQualification attachEvidence(QualificationEvidenceReference reference, Instant at) {
+        requireStatus(QualificationStatus.DECLARED);
+        Objects.requireNonNull(reference, "reference cannot be null");
+        requireTime(at);
+        if (evidence.contains(reference)) throw new IllegalArgumentException("evidence reference already attached");
+        var nextEvidence = new java.util.ArrayList<>(evidence);
+        nextEvidence.add(reference);
+        return new PartnershipQualification(id, subject, code, title, issuer, validFrom, validUntil,
+                nextEvidence, status, assessedBy, assessedAt, assessmentNote,
+                Math.addExact(revision, 1), createdAt, at);
+    }
+
     public PartnershipQualification submitForReview(Instant at) {
         requireStatus(QualificationStatus.DECLARED);
         requireTime(at);
