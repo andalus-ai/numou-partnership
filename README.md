@@ -2,7 +2,7 @@
 
 Reusable, industry-neutral capabilities for managing inter-organizational and multi-party collaboration in the Numou platform.
 
-Partnership models durable collaboration relationships, partner roles, qualification records, collaboration terms, and partnership lifecycle. It is not a second identity master, CRM, procurement system, marketplace, contract repository, or finance ledger.
+Partnership models durable collaboration relationships, partner roles, qualification records, collaboration arrangements with immutable terms revisions and explicit participant approval, and partnership lifecycle. It is not a second identity master, CRM, procurement system, marketplace, contract repository, or finance ledger.
 
 ## Ownership
 
@@ -26,6 +26,6 @@ Read AGENTS.md, ownership and boundaries, and the roadmap before implementation.
 
 The executable partnership-domain module currently provides a tenant-scoped, multi-party Partnership aggregate with contextual participation and lifecycle; typed PartnershipId and canonical Ecosystem PartyRef reuse; and PartnershipQualification for extensible party-scoped claims, opaque Document evidence references, validity windows, independent assessment, rejection and revocation provenance. Domain transitions are immutable and revisioned.
 
-Qualification assessment is not a universal credential registry or authenticity guarantee. Verification records a domain assessment; consumers must apply their own policy and check the validity window. See ADR-001 and ADR-002.
+Qualification assessment is not a universal credential registry or authenticity guarantee. Verification records a domain assessment; consumers must apply their own policy and check the validity window. See ADR-001, ADR-002, and ADR-003.
 
-Persistence, APIs, authorization adapters, tenant-aware repositories, council governance, and production event delivery remain future increments.
+The initial arrangement model records generic contributions/responsibilities and approval rules; it is not a legal contract or finance ledger. Persistence, APIs, authorization adapters, tenant-aware repositories, council governance, and production event delivery remain future increments.
