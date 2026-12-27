@@ -94,6 +94,20 @@ class CollaborationArrangementTest {
                 commitments(), DecisionRule.unanimous(), T0.plusSeconds(5)));
     }
 
+    @Test void approvalFromWithdrawnParticipantDoesNotCountTowardCurrentQuorum() {
+        var p = partnership();
+        var draft = propose(p);
+        var oneApproval = draft.approve(party(1), p, T0.plusSeconds(6));
+        var changedPartnership = p.withdrawParticipant(party(1),
+                PartnershipRole.of("lead"), T0.plusSeconds(7));
+        var secondApproval = oneApproval.approve(party(2), changedPartnership, T0.plusSeconds(8));
+        assertEquals(ArrangementStatus.DRAFT, secondApproval.status());
+        assertEquals(0, secondApproval.activeTermsVersion());
+        var completed = secondApproval.approve(party(3), changedPartnership, T0.plusSeconds(9));
+        assertEquals(ArrangementStatus.ACTIVE, completed.status());
+        assertEquals(1, completed.activeTermsVersion());
+    }
+
     @Test void decisionRulesHaveExplicitAndValidatedThresholds() {
         assertEquals(3, DecisionRule.unanimous().requiredApprovals(3));
         assertEquals(2, DecisionRule.simpleMajority().requiredApprovals(3));
