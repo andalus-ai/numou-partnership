@@ -5,6 +5,7 @@ on:
     paths:
       - "pom.xml"
       - "partnership-domain/**"
+      - "partnership-application/**"
       - ".github/workflows/partnership-maven-model.yml"
   push:
     branches: [main]
@@ -48,5 +49,5 @@ jobs:
           -am install -DskipTests
       - name: Validate Partnership reactor
         run: mvn -B -ntp -f partnership/pom.xml validate
-      - name: Run Partnership domain tests
-        run: mvn -B -ntp -f partnership/pom.xml -pl partnership-domain -am test
+      - name: Run Partnership domain and application tests
+        run: mvn -B -ntp -f partnership/pom.xml -pl partnership-domain,partnership-application -am test
