@@ -11,7 +11,7 @@ Partnership models durable collaboration relationships, partner roles, qualifica
 - CRM owns leads, opportunities, sales pipelines, and customer relationship engagement.
 - Marketplace owns seller storefronts, listings, demand, matching, offers, carts, and checkout orchestration.
 - Procurement/Supply Chain owns supplier sourcing, purchase orders, procurement execution, inventory, and fulfillment.
-- Document owns document identity, immutable versions, and evidence links. Partnership stores references and review outcomes, not document binaries.
+- Document owns document identity, immutable versions, and evidence links. Partnership stores opaque references and review outcomes, not document binaries.
 - Contract capability, where available, owns canonical contract lifecycle and execution semantics. Partnership references agreements and may own collaboration-specific terms only when no canonical contract owner exists; boundary must be audited before implementation.
 - Finance owns Money, billing, payment, settlement, revenue sharing postings, and ledgers. Partnership may hold formula/term references but never financial balances or postings.
 - Workflow owns reusable workflow execution; History/Audit owns shared history where available.
@@ -20,11 +20,12 @@ Partnership models durable collaboration relationships, partner roles, qualifica
 
 Use explicit tenant-scoped aggregates, trusted actor/tenant context, typed IDs, state transitions, revisioned terms, idempotency, optimistic concurrency, and durable event delivery. Keep domain code framework-neutral and integrate through public versioned contracts.
 
-Read [AGENTS.md](AGENTS.md), [ownership and boundaries](docs/architecture/OWNERSHIP-AND-BOUNDARIES.md), and the [roadmap](docs/architecture/ROADMAP.md) before implementation.
-
+Read AGENTS.md, ownership and boundaries, and the roadmap before implementation.
 
 ## Initial implementation
 
-The first executable increment is the framework-neutral `partnership-domain` module. It provides a tenant-scoped, multi-party `Partnership` aggregate, contextual `PartnershipParticipant` and `PartnershipRole`, typed `PartnershipId`, and an explicit lifecycle. It reuses Ecosystem's canonical `PartyRef`; it does not create another party identity model. See [ADR-001](docs/architecture/ADR-001-MULTI-PARTY-PARTNERSHIP-AGGREGATE.md).
+The executable partnership-domain module currently provides a tenant-scoped, multi-party Partnership aggregate with contextual participation and lifecycle; typed PartnershipId and canonical Ecosystem PartyRef reuse; and PartnershipQualification for extensible party-scoped claims, opaque Document evidence references, validity windows, independent assessment, rejection and revocation provenance. Domain transitions are immutable and revisioned.
 
-The initial domain supports draft, activation, suspension, resume, withdrawal and termination. Qualification, council governance, contract integration, persistence, API and production adapters remain planned rather than implied complete.
+Qualification assessment is not a universal credential registry or authenticity guarantee. Verification records a domain assessment; consumers must apply their own policy and check the validity window. See ADR-001 and ADR-002.
+
+Persistence, APIs, authorization adapters, tenant-aware repositories, council governance, and production event delivery remain future increments.
