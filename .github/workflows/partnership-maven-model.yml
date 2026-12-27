@@ -1,0 +1,52 @@
+name: Partnership Maven Model
+
+on:
+  pull_request:
+    paths:
+      - "pom.xml"
+      - "partnership-domain/**"
+      - ".github/workflows/partnership-maven-model.yml"
+  push:
+    branches: [main]
+    paths:
+      - "pom.xml"
+      - "partnership-domain/**"
+      - ".github/workflows/partnership-maven-model.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: partnership-maven-model-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: partnership
+      - uses: actions/checkout@v4
+        with:
+          repository: andalus-ai/numu
+          ref: main
+          path: numu-core
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Install shared Maven parent
+        run: mvn -B -ntp -f numu-core/core/parent/pom.xml install
+      - name: Install canonical Foundation and Ecosystem contracts
+        run: >-
+          mvn -B -ntp -f numu-core/core/pom.xml
+          -pl foundation/numou-foundation-domain,ecosystem/ecosystem-domain
+          -am install -DskipTests
+      - name: Validate Partnership reactor
+        run: mvn -B -ntp -f partnership/pom.xml validate
+      - name: Run Partnership domain tests
+        run: mvn -B -ntp -f partnership/pom.xml -pl partnership-domain -am test
