@@ -83,7 +83,7 @@ public record PartnershipQualification(
         requireStatus(QualificationStatus.DECLARED);
         requireTime(at);
         if (evidence.isEmpty()) throw new IllegalStateException("evidence is required before review");
-        return copy(QualificationStatus.UNDER_REVIEW, null, at, null, at);
+        return copy(QualificationStatus.UNDER_REVIEW, null, null, null, at);
     }
 
     public PartnershipQualification verify(PartyRef assessor, String note, Instant at) {
