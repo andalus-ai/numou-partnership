@@ -15,5 +15,6 @@
     <description>Industry-neutral multi-party collaboration and partnership capability.</description>
     <modules>
         <module>partnership-domain</module>
+        <module>partnership-application</module>
     </modules>
 </project>
