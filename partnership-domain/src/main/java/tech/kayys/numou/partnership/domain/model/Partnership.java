@@ -36,6 +36,9 @@ public record Partnership(
         if (revision < 1) throw new IllegalArgumentException("revision must be at least 1");
         if (updatedAt.isBefore(createdAt)) throw new IllegalArgumentException("updatedAt cannot precede createdAt");
         ensureUniqueParticipation(participants);
+        if (status == PartnershipStatus.ACTIVE && activeDistinctPartyCount(participants) < 2) {
+            throw new IllegalArgumentException("an active partnership requires at least two active distinct parties");
+        }
     }
 
     public static Partnership draft(TenantId tenantId, PartnershipId id, String purpose, String scope, Instant at) {
