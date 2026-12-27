@@ -12,7 +12,8 @@ Initial ownership baseline reviewed against canonical Ecosystem Party references
 ## M1 — Collaboration domain
 
 The partnership-domain module contains a tenant-scoped, multi-party Partnership aggregate, contextual participants and roles, typed IDs, revisions, and lifecycle transitions. It reuses Ecosystem PartyRef. See ADR-001.
-- Refine participation membership history and distinguish participant withdrawal from whole-partnership lifecycle.
+- Participant withdrawal is now recorded independently with joined/withdrawn timestamps and immutable status; it does not withdraw the whole collaboration. The partnership automatically suspends if fewer than two distinct active parties remain and can resume after a new participant joins.
+- Same party/role rejoining as a separate participation episode remains future work.
 - Acceptance: lifecycle invariants and domain tests.
 
 ## M2 — Qualification and capability assessment
