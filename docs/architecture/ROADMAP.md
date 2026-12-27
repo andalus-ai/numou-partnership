@@ -1,13 +1,17 @@
 # Numou Partnership Roadmap
 
-Status: proposed sequence; no implementation milestone is claimed complete.
+Status: M0 ownership audit and M1 domain vocabulary have an initial implementation baseline; production capability remains incomplete.
 
 ## M0 — Ownership audit
+
+**Checkpoint:** initial ownership baseline reviewed against the canonical Ecosystem Party reference and Project's project-specific commercial contract model. A general-purpose Contract repository was not found in the inspected public repository set; do not infer that a canonical contract capability exists. Re-audit before adding agreement lifecycle.
 - Inspect Party/Ecosystem, CRM, Marketplace, Procurement, Contract, Document, Finance, Workflow, History, and Security.
 - Decide what is genuinely Partnership-owned and identify published public contracts.
 - Acceptance: reviewed ownership matrix and dependency plan.
 
 ## M1 — Domain vocabulary
+
+**Checkpoint:** `partnership-domain` now contains `Partnership`, `PartnershipParticipant`, `PartnershipRole`, `PartnershipStatus` and `PartnershipId`. The aggregate is tenant-scoped, multi-party, revisioned and uses Ecosystem `PartyRef`. See [ADR-001](ADR-001-MULTI-PARTY-PARTNERSHIP-AGGREGATE.md).
 - Define multi-party partnership, participation, roles, purpose, scope, term, status, and revision model.
 - Define contextual capability declarations and qualification evidence.
 - Acceptance: approved domain glossary and invariant catalogue.
