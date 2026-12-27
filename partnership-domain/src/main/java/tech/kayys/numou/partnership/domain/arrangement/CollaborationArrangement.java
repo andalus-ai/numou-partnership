@@ -72,8 +72,12 @@ public record CollaborationArrangement(
                 .filter(p -> p.status() == ParticipationStatus.ACTIVE)
                 .map(p -> p.party().partyId()).distinct().count();
         int required = latest.decisionRule().requiredApprovals(activeCount);
-        int nextActiveVersion = latest.approvedPartyIds().size() >= required
-                ? latest.version() : activeTermsVersion;
+        long activeApprovals = latest.approvedPartyIds().stream()
+                .filter(partyId -> partnership.participants().stream().anyMatch(p ->
+                        p.status() == ParticipationStatus.ACTIVE
+                        && p.party().partyId().value().equals(partyId)))
+                .distinct().count();
+        int nextActiveVersion = activeApprovals >= required ? latest.version() : activeTermsVersion;
         ArrangementStatus nextStatus = nextActiveVersion > 0 ? ArrangementStatus.ACTIVE : ArrangementStatus.DRAFT;
         return new CollaborationArrangement(tenantId, id, partnershipId, nextStatus, nextActiveVersion,
                 nextTerms, Math.addExact(revision, 1), createdAt, at);
