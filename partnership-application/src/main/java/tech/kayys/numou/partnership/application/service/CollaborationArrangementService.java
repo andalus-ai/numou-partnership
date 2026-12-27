@@ -59,6 +59,14 @@ public final class CollaborationArrangementService {
 
     public CollaborationArrangement approve(TrustedActorContext actor, ApproveArrangementCommand command) {
         Objects.requireNonNull(actor); Objects.requireNonNull(command);
+        CollaborationArrangement authorizedTarget = arrangements.findById(actor.tenantId(), command.arrangementId())
+                .orElseThrow(ArrangementNotFoundException::new);
+        authorization.requireAllowed(actor, authorizedTarget.partnershipId(),
+                PartnershipAuthorization.PartnershipAction.APPROVE_ARRANGEMENT);
+        CollaborationArrangement authorizedTarget = arrangements.findById(actor.tenantId(), command.arrangementId())
+                .orElseThrow(ArrangementNotFoundException::new);
+        authorization.requireAllowed(actor, authorizedTarget.partnershipId(),
+                PartnershipAuthorization.PartnershipAction.AMEND_ARRANGEMENT);
         String fingerprint = fingerprint(actor, command.toString());
         return unitOfWork.inTransaction(() -> idempotency.execute(actor.tenantId(),
                 command.idempotency().key(), fingerprint, () -> {
@@ -66,8 +74,6 @@ public final class CollaborationArrangementService {
                             .orElseThrow(ArrangementNotFoundException::new);
                     if (current.revision() != command.expectedRevision())
                         throw new OptimisticConcurrencyException(command.expectedRevision(), current.revision());
-                    authorization.requireAllowed(actor, current.partnershipId(),
-                            PartnershipAuthorization.PartnershipAction.APPROVE_ARRANGEMENT);
                     Partnership partnership = partnerships.findById(actor.tenantId(), current.partnershipId())
                             .orElseThrow(PartnershipNotFoundException::new);
                     Instant now = clock.instant();
@@ -87,8 +93,6 @@ public final class CollaborationArrangementService {
                             .orElseThrow(ArrangementNotFoundException::new);
                     if (current.revision() != command.expectedRevision())
                         throw new OptimisticConcurrencyException(command.expectedRevision(), current.revision());
-                    authorization.requireAllowed(actor, current.partnershipId(),
-                            PartnershipAuthorization.PartnershipAction.AMEND_ARRANGEMENT);
                     Partnership partnership = partnerships.findById(actor.tenantId(), current.partnershipId())
                             .orElseThrow(PartnershipNotFoundException::new);
                     Instant now = clock.instant();
