@@ -60,7 +60,7 @@ class CollaborationArrangementServiceSecurityTest {
                         tenant, arrangementId, partnershipId,
                         tech.kayys.numou.partnership.domain.arrangement.ArrangementStatus.DRAFT,
                         0, java.util.List.of(new tech.kayys.numou.partnership.domain.arrangement.ArrangementTermsRevision(
-                                1, "Terms", "Summary", null, null, java.util.List.of(),
+                                1, "Terms", "Summary", java.time.Instant.parse("2026-01-01T00:00:00Z"), null, java.util.List.of(),
                                 tech.kayys.numou.partnership.domain.arrangement.DecisionRule.unanimous(),
                                 java.util.Set.of(), java.time.Instant.parse("2026-01-01T00:00:00Z"))),
                         1, java.time.Instant.parse("2026-01-01T00:00:00Z"),
