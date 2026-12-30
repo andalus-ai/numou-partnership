@@ -4,7 +4,6 @@ import tech.kayys.numou.partnership.application.command.*;
 import tech.kayys.numou.partnership.application.context.TrustedActorContext;
 import tech.kayys.numou.partnership.application.port.*;
 import tech.kayys.numou.partnership.domain.arrangement.CollaborationArrangement;
-import tech.kayys.numou.partnership.domain.arrangement.ArrangementStatus;
 import tech.kayys.numou.partnership.domain.model.Partnership;
 
 import java.time.Clock;
@@ -63,10 +62,6 @@ public final class CollaborationArrangementService {
                 .orElseThrow(ArrangementNotFoundException::new);
         authorization.requireAllowed(actor, authorizedTarget.partnershipId(),
                 PartnershipAuthorization.PartnershipAction.APPROVE_ARRANGEMENT);
-        CollaborationArrangement authorizedTarget = arrangements.findById(actor.tenantId(), command.arrangementId())
-                .orElseThrow(ArrangementNotFoundException::new);
-        authorization.requireAllowed(actor, authorizedTarget.partnershipId(),
-                PartnershipAuthorization.PartnershipAction.AMEND_ARRANGEMENT);
         String fingerprint = fingerprint(actor, command.toString());
         return unitOfWork.inTransaction(() -> idempotency.execute(actor.tenantId(),
                 command.idempotency().key(), fingerprint, () -> {
@@ -86,6 +81,10 @@ public final class CollaborationArrangementService {
 
     public CollaborationArrangement amend(TrustedActorContext actor, AmendArrangementCommand command) {
         Objects.requireNonNull(actor); Objects.requireNonNull(command);
+        CollaborationArrangement authorizedTarget = arrangements.findById(actor.tenantId(), command.arrangementId())
+                .orElseThrow(ArrangementNotFoundException::new);
+        authorization.requireAllowed(actor, authorizedTarget.partnershipId(),
+                PartnershipAuthorization.PartnershipAction.AMEND_ARRANGEMENT);
         String fingerprint = fingerprint(actor, command.toString());
         return unitOfWork.inTransaction(() -> idempotency.execute(actor.tenantId(),
                 command.idempotency().key(), fingerprint, () -> {
