@@ -77,7 +77,7 @@ class CollaborationArrangementServiceSecurityTest {
         };
         CollaborationArrangementService service = new CollaborationArrangementService(
                 (t, id) -> Optional.empty(), arrangements, deny,
-                (t, k, f, operation) -> { idempotencyStarted.set(true); return operation.get(); },
+                new IdempotencyExecutor() {\n                    @Override public <T> T execute(TenantId t, String k, String f, java.util.function.Supplier<T> operation) {\n                        idempotencyStarted.set(true); return operation.get();\n                    }\n                },
                 work -> { transactionStarted.set(true); return work.get(); },
                 (t, a, e, at) -> fail("outbox must not be called"), Clock.systemUTC());
 
@@ -90,7 +90,7 @@ class CollaborationArrangementServiceSecurityTest {
     private CollaborationArrangementService service(CollaborationArrangementRepository arrangements,
             PartnershipAuthorization authorization, AtomicBoolean transactionStarted) {
         return new CollaborationArrangementService((t, id) -> Optional.empty(), arrangements, authorization,
-                (t, k, f, operation) -> operation.get(),
+                new IdempotencyExecutor() {\n                    @Override public <T> T execute(TenantId t, String k, String f, java.util.function.Supplier<T> operation) {\n                        return operation.get();\n                    }\n                },
                 work -> { transactionStarted.set(true); return work.get(); },
                 (t, a, e, at) -> fail("outbox must not be called"), Clock.systemUTC());
     }
