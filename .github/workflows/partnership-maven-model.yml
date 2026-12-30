@@ -12,6 +12,7 @@ on:
     paths:
       - "pom.xml"
       - "partnership-domain/**"
+      - "partnership-application/**"
       - ".github/workflows/partnership-maven-model.yml"
   workflow_dispatch:
 
