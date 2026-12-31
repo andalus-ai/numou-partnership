@@ -82,7 +82,11 @@ class CollaborationArrangementServiceSecurityTest {
                         idempotencyStarted.set(true); return operation.get();
                     }
                 },
-                work -> { transactionStarted.set(true); return work.get(); },
+                new PartnershipUnitOfWork() {
+                    @Override public <T> T inTransaction(java.util.function.Supplier<T> work) {
+                        transactionStarted.set(true); return work.get();
+                    }
+                },
                 (t, a, e, at) -> fail("outbox must not be called"), Clock.systemUTC());
 
         assertThrows(SecurityException.class, () -> service.approve(actor,
