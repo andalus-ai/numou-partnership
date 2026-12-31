@@ -40,7 +40,7 @@ public final class CollaborationArrangementService {
         Objects.requireNonNull(actor); Objects.requireNonNull(command);
         authorization.requireAllowed(actor, command.partnershipId(),
                 PartnershipAuthorization.PartnershipAction.PROPOSE_ARRANGEMENT);
-        String fingerprint = fingerprint(actor, command.toString());
+        String fingerprint = RequestFingerprint.forProposal(actor, command);
         return unitOfWork.inTransaction(() -> idempotency.execute(actor.tenantId(),
                 command.idempotency().key(), fingerprint, () -> {
                     Partnership partnership = partnerships.findById(actor.tenantId(), command.partnershipId())
@@ -62,7 +62,7 @@ public final class CollaborationArrangementService {
                 .orElseThrow(ArrangementNotFoundException::new);
         authorization.requireAllowed(actor, authorizedTarget.partnershipId(),
                 PartnershipAuthorization.PartnershipAction.APPROVE_ARRANGEMENT);
-        String fingerprint = fingerprint(actor, command.toString());
+        String fingerprint = RequestFingerprint.forAmendment(actor, command);
         return unitOfWork.inTransaction(() -> idempotency.execute(actor.tenantId(),
                 command.idempotency().key(), fingerprint, () -> {
                     CollaborationArrangement current = arrangements.findById(actor.tenantId(), command.arrangementId())
@@ -104,8 +104,4 @@ public final class CollaborationArrangementService {
                 }));
     }
 
-    private static String fingerprint(TrustedActorContext actor, String command) {
-        return RequestFingerprint.sha256(actor.tenantId() + "|" + actor.actorParty().partyId()
-                + "|" + actor.actorSubject() + "|" + command);
-    }
 }
